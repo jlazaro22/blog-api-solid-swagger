@@ -1,0 +1,106 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  USER
+}
+
+enum BlogStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model User {
+  id                 String   @id @default(cuid())
+  email              String   @unique
+  password           String
+  role               UserRole @default(USER)
+  passwordResetToken String?  @map("password_reset_token")
+  refreshToken       String?  @map("refresh_token")
+  firstName          String?  @map("first_name")
+  lastName           String?  @map("last_name")
+  website            String?
+  facebook           String?
+  instagram          String?
+  x                  String?
+  youtube            String?
+  linkedin           String?
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  Blogs    Blog[]
+  Comments Comment[]
+  Likes    Like[]
+
+  @@map("users")
+}
+
+model Blog {
+  id             String     @id @default(cuid())
+  title          String     @db.VarChar(180)
+  slug           String     @unique
+  content        String
+  bannerPublicId String     @map("banner_public_id")
+  bannerUrl      String     @map("banner_url")
+  bannerWidth    Int        @map("banner_width")
+  bannerHeight   Int        @map("banner_height")
+  viewsCount     Int        @default(0) @map("views_count")
+  likesCount     Int        @default(0) @map("likes_count")
+  commentsCount  Int        @default(0) @map("comments_count")
+  status         BlogStatus @default(DRAFT)
+  createdAt      DateTime   @default(now()) @map("created_at")
+  updatedAt      DateTime   @updatedAt @map("updated_at")
+
+  authorId String @map("author_id")
+  author   User   @relation(fields: [authorId], references: [id])
+
+  Comments Comment[]
+  Likes    Like[]
+
+  @@map("blogs")
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  content   String   @db.VarChar(1000)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  blogId String @map("blog_id")
+  blog   Blog   @relation(fields: [blogId], references: [id], onDelete: Cascade)
+
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  Likes Like[]
+
+  @@map("comments")
+}
+
+model Like {
+  id String @id @default(cuid())
+
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  blogId String @map("blog_id")
+  blog   Blog?  @relation(fields: [blogId], references: [id], onDelete: Cascade)
+
+  commentId String?
+  comment   Comment? @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, blogId])
+  @@unique([userId, commentId])
+  @@map("likes")
+}
