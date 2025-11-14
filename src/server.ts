@@ -1,7 +1,8 @@
-import { app } from 'app';
 import closeWithGrace from 'close-with-grace';
-import { env } from 'env';
-import { prisma } from 'lib/prisma';
+
+import { app } from './app';
+import { env } from './env';
+import { prisma } from './lib/prisma';
 
 (async () => {
   try {

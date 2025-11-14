@@ -1,18 +1,19 @@
 {
   "name": "blog-api-fastify",
   "version": "1.0.0",
-  "description": "",
+  "description": "Blog REST API - TypeScript, JWT Auth, Prisma, Postgresql, Fastify (SOLID principles), Swagger",
   "main": "dist/server.js",
   "type": "module",
   "scripts": {
     "start": "node dist/server.js",
     "dev": "tsx watch src/server.ts",
-    "build": "tsup src --out-dir dist --format esm"
+    "build": "tsup src --out-dir dist --format esm",
+    "prisma:studio": "pnpx prisma studio"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "packageManager": "pnpm@10.19.0",
+  "packageManager": "pnpm@10.21.0+sha512.da3337267e400fdd3d479a6c68079ac6db01d8ca4f67572083e722775a796788a7a9956613749e000fac20d424b594f7a791a5f4e2e13581c5ef947f26968a40",
   "dependencies": {
     "@fastify/compress": "^8.1.0",
     "@fastify/cookie": "^11.0.2",
@@ -25,19 +26,24 @@
     "@fastify/swagger": "^9.5.2",
     "@fastify/swagger-ui": "^5.2.3",
     "@prisma/client": "^6.18.0",
+    "@scalar/fastify-api-reference": "^1.39.3",
     "@types/jsdom": "^27.0.0",
+    "bcryptjs": "^3.0.2",
     "close-with-grace": "^2.3.0",
+    "cloudinary": "^2.8.0",
     "dompurify": "^3.3.0",
     "dotenv": "^17.2.3",
     "fastify": "^5.6.1",
     "fastify-type-provider-zod": "^6.0.0",
     "jsdom": "^27.0.1",
+    "nodemailer": "^7.0.10",
     "pino-pretty": "^13.1.2",
     "swagger-themes": "^1.4.3",
     "zod": "^4.1.12"
   },
   "devDependencies": {
     "@types/node": "^24.9.1",
+    "@types/nodemailer": "^7.0.3",
     "prisma": "^6.18.0",
     "tsup": "^8.5.0",
     "tsx": "^4.20.6",

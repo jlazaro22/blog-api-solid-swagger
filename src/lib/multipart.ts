@@ -2,8 +2,8 @@ import { FastifyMultipartOptions, Multipart } from '@fastify/multipart';
 import DOMPurify from 'dompurify';
 import { JSDOM } from 'jsdom';
 
-import { app } from 'app';
-import { CustomError } from 'http/errors/custom-error';
+import { app } from '@/app';
+import { CustomError } from '@/use-cases/errors/custom-error';
 
 const window = new JSDOM('').window;
 const purify = DOMPurify(window);

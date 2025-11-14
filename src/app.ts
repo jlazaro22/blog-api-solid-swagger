@@ -7,21 +7,22 @@ import fastifyJwt from '@fastify/jwt';
 import fastifyMultipart from '@fastify/multipart';
 import fastifyRateLimit from '@fastify/rate-limit';
 import fastifySwagger from '@fastify/swagger';
-import fastifySwaggerUi from '@fastify/swagger-ui';
 import fastify, { FastifyInstance } from 'fastify';
 import {
   serializerCompiler,
   validatorCompiler,
   ZodTypeProvider,
 } from 'fastify-type-provider-zod';
-import { v1Routes } from 'http/routes';
-import { compressOptions } from 'lib/compress';
-import { corsOptions } from 'lib/cors';
-import { customErrorHandler, getServerOptions } from 'lib/fastify';
-import { jwtOptions } from 'lib/jwt';
-import { multipartOptions } from 'lib/multipart';
-import { rateLimitDefaultOptions } from 'lib/rate-limit';
-import { swaggerOptions, swaggerUIOptions } from 'lib/swagger';
+
+import fastifySwaggerUi from '@fastify/swagger-ui';
+import { v1Routes } from './http/routes/v1';
+import { compressOptions } from './lib/compress';
+import { corsOptions } from './lib/cors';
+import { customErrorHandler, getServerOptions } from './lib/fastify';
+import { jwtOptions } from './lib/jwt';
+import { multipartOptions } from './lib/multipart';
+import { rateLimitDefaultOptions } from './lib/rate-limit';
+import { swaggerOptions, swaggerUIOptions } from './lib/swagger';
 
 export const app: FastifyInstance = fastify(
   getServerOptions(),

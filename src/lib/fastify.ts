@@ -1,11 +1,14 @@
-import { app } from 'app';
-import { env } from 'env';
+import { ajvFilePlugin } from '@fastify/multipart';
 import { FastifyReply, FastifyRequest, FastifyServerOptions } from 'fastify';
 import {
   hasZodFastifySchemaValidationErrors,
   isResponseSerializationError,
 } from 'fastify-type-provider-zod';
 import z, { ZodError } from 'zod';
+
+import { app } from '@/app';
+import { env } from '@/env';
+import { CustomError } from '@/use-cases/errors/custom-error';
 import rateLimitRoute from './rate-limit';
 
 export function getServerOptions(): FastifyServerOptions {
@@ -45,6 +48,12 @@ export function customErrorHandler() {
       return reply
         .status(400)
         .send({ message: 'Validation error', issues: z.treeifyError(error) });
+    }
+
+    if (error instanceof CustomError) {
+      const { httpCode, code, message } = error.getResponse();
+
+      return reply.code(httpCode).send({ code, message });
     }
 
     if (hasZodFastifySchemaValidationErrors(error)) {

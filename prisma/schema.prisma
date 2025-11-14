@@ -12,20 +12,20 @@ datasource db {
 }
 
 enum UserRole {
-  ADMIN
-  USER
+  admin
+  user
 }
 
 enum BlogStatus {
-  DRAFT
-  PUBLISHED
+  draft
+  published
 }
 
 model User {
   id                 String   @id @default(cuid())
   email              String   @unique
   password           String
-  role               UserRole @default(USER)
+  role               UserRole @default(user)
   passwordResetToken String?  @map("password_reset_token")
   refreshToken       String?  @map("refresh_token")
   firstName          String?  @map("first_name")
@@ -58,7 +58,7 @@ model Blog {
   viewsCount     Int        @default(0) @map("views_count")
   likesCount     Int        @default(0) @map("likes_count")
   commentsCount  Int        @default(0) @map("comments_count")
-  status         BlogStatus @default(DRAFT)
+  status         BlogStatus @default(draft)
   createdAt      DateTime   @default(now()) @map("created_at")
   updatedAt      DateTime   @updatedAt @map("updated_at")
 

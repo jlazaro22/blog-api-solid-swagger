@@ -1,14 +1,14 @@
 import { FastifyCorsOptions } from '@fastify/cors';
-import { app } from 'app';
-import config from 'config';
-import { env } from 'env';
+
+import { app } from '@/app';
+import { env } from '@/env';
 
 export const corsOptions: FastifyCorsOptions = {
   origin: (origin, cb) => {
     if (
       env.NODE_ENV === 'development' ||
       !origin ||
-      config.WHITELIST_ORIGINS.includes(origin)
+      env.WHITELIST_ORIGINS.includes(origin)
     ) {
       cb(null, true);
     } else {
@@ -16,4 +16,5 @@ export const corsOptions: FastifyCorsOptions = {
       app.log.warn(`CORS error: ${origin} is not allowed.`);
     }
   },
+  // credentials: true,
 };
